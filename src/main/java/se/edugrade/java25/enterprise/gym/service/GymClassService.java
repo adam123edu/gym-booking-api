@@ -1,6 +1,8 @@
 package se.edugrade.java25.enterprise.gym.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import se.edugrade.java25.enterprise.gym.dto.BookingResponse;
@@ -46,11 +48,16 @@ public class GymClassService {
         return mapToResponse(getByIdOrThrow(id));
     }
 
-    public List<GymClassResponse> getAllGymClasses() {
-        return gymClassRepository.findAll()
-                .stream()
+    public List<GymClassResponse> getClassesByInstructor(String instructor) {
+        List<GymClass> classes = gymClassRepository.findByInstructor(instructor):
+        return classes.stream()
                 .map(this::mapToResponse)
                 .toList();
+    }
+
+    public Page<GymClassResponse> getAllGymClasses(Pageable pageable) {
+        return gymClassRepository.findAll(pageable)
+                .map(this::mapToResponse);
     }
 
     public GymClass getByIdOrThrow(Long id) {
