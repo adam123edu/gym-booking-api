@@ -49,7 +49,7 @@ public class GymClassService {
     }
 
     public List<GymClassResponse> getClassesByInstructor(String instructor) {
-        List<GymClass> classes = gymClassRepository.findByInstructor(instructor):
+        List<GymClass> classes = gymClassRepository.findByInstructor(instructor);
         return classes.stream()
                 .map(this::mapToResponse)
                 .toList();
