@@ -18,6 +18,7 @@ import se.edugrade.java25.enterprise.gym.dto.AuthResponse;
 import se.edugrade.java25.enterprise.gym.dto.RegisterRequest;
 import se.edugrade.java25.enterprise.gym.model.User;
 import se.edugrade.java25.enterprise.gym.repository.UserRepository;
+import se.edugrade.java25.enterprise.gym.security.JwtUtil;
 
 import java.util.List;
 import java.util.Map;
@@ -53,7 +54,7 @@ public class AuthController {
                     .toList();
 
             String accessToken = jwtUtil.generateAccessToken(request.username(), roles);
-            return ResponseEntity.ok(AuthResponse.of(accessToken, jwtUtil.getAccessTokenValiditySeconds()));
+            return ResponseEntity.ok(new AuthResponse(accessToken, "bearer", jwtUtil.getAccessTokenValiditySeconds()));
 
         } catch (BadCredentialsException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
