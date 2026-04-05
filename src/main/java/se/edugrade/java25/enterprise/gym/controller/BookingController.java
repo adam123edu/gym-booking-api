@@ -33,4 +33,10 @@ public class BookingController {
         List<BookingResponse> bookings = bookingService.getBookingByGymClass(id);
         return ResponseEntity.ok(bookings);
     }
+
+    @DeleteMapping("/bookings/{id}")
+    public ResponseEntity<Void> deleteBooking(@PathVariable Long id) {
+        bookingService.deleteBooking(id);
+        return ResponseEntity.noContent().build();
+    }
 }
