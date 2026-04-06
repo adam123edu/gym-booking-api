@@ -8,6 +8,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import se.edugrade.java25.enterprise.gym.dto.BookingRequest;
+import se.edugrade.java25.enterprise.gym.dto.BookingResponse;
 import se.edugrade.java25.enterprise.gym.dto.GymClassRequest;
 import se.edugrade.java25.enterprise.gym.dto.GymClassResponse;
 import se.edugrade.java25.enterprise.gym.service.GymClassService;
@@ -69,6 +71,15 @@ public class GymClassController {
     public ResponseEntity<Void> deleteGymClass(@PathVariable Long id) {
         gymClassService.deleteGymClass(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{id}/bookings")
+    public ResponseEntity<BookingResponse> createBooking(
+            @PathVariable Long id,
+            @RequestBody BookingRequest request) {
+
+        BookingResponse booking = gymClassService.createBooking(id, request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(booking);
     }
 
 

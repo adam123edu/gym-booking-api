@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import se.edugrade.java25.enterprise.gym.dto.BookingRequest;
 import se.edugrade.java25.enterprise.gym.dto.BookingResponse;
 import se.edugrade.java25.enterprise.gym.dto.GymClassRequest;
 import se.edugrade.java25.enterprise.gym.dto.GymClassResponse;
@@ -96,5 +97,9 @@ public class GymClassService {
         gymClass.setStartTime(request.startTime());
         gymClass.setDurationMinutes(request.durationMinutes());
         gymClass.setMaxParticipants(request.maxParticipants());
+    }
+
+    public BookingResponse createBooking(Long classId, BookingRequest request) {
+        return null;
     }
 }
