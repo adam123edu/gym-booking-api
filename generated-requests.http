@@ -1,0 +1,174 @@
+### Register new user
+POST http://localhost:8080/auth/register
+Content-Type: application/json
+
+{
+  "username": "user",
+  "password": "password"
+}
+
+### Login as admin
+# @name adminLogin
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password"
+}
+> {% client.global.set("admintoken", response.body.accessToken); %}
+
+### Login as user
+# @name userLogin
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "user",
+  "password": "password"
+}
+> {% client.global.set("usertoken", response.body.accessToken); %}
+
+### ===== GYM CLASSES =====
+
+### Get all gym classes - 200
+GET http://localhost:8080/classes
+Content-Type: application/json
+
+### Get all gym classes with pagination - 200
+GET http://localhost:8080/classes?page=0&size=10&sort=name,asc
+Content-Type: application/json
+
+### Get class with id - 200
+GET http://localhost:8080/classes/1
+Content-Type: application/json
+
+### Get class that doesnt exist - 404
+GET http://localhost:8080/classes/999
+Content-Type: application/json
+
+### Search for instructor - 200
+GET http://localhost:8080/classes/search?instructor=Viktor Shynul
+Content-Type: application/json
+
+### Create new gym class as Admin - 201
+POST http://localhost:8080/classes
+Content-Type: application/json
+Authorization: Bearer {{admintoken}}
+
+{
+  "name": "Boxing",
+  "instructor": "Adam",
+  "description": "Boxing class",
+  "dayOfWeek": "MONDAY",
+  "startTime": "10:00",
+  "durationMinutes": 60,
+  "maxParticipants": 1
+}
+
+### Create class without auth - 401
+POST http://localhost:8080/classes
+Content-Type: application/json
+
+{
+  "name": "Cycling",
+  "instructor": "Eva",
+  "dayOfWeek": "Tuesday",
+  "startTime": "09:00",
+  "durationMinutes": 45,
+  "maxParticipants": 10
+}
+
+### Create class with user - 403
+POST http://localhost:8080/classes
+Content-Type: application/json
+Authorization: Bearer {{usertoken}}
+
+{
+  "name": "Cycling",
+  "instructor": "Eva",
+  "dayOfWeek": "Tuesday",
+  "startTime": "09:00",
+  "durationMinutes": 45,
+  "maxParticipants": 10
+}
+
+### Create class with invalid body - 400
+POST http://localhost:8080/classes
+Content-Type: application/json
+Authorization: Bearer {{admintoken}}
+
+{
+  "instructor": "David",
+  "dayOfWeek": "Tuesday",
+  "startTime": "09:00",
+  "durationMinutes": 45,
+  "maxParticipants": 10
+}
+
+### Update class - 200
+PUT http://localhost:8080/classes/1
+Content-Type: application/json
+Authorization: Bearer {{admintoken}}
+
+{
+  "name": "Yoga updated",
+  "instructor": "Viktor Shynul",
+  "description": "Updated description",
+  "dayOfWeek": "Monday",
+  "startTime": "09:00",
+  "durationMinutes": 60,
+  "maxParticipants": 15
+}
+
+### Remove class - 204
+DELETE http://localhost:8080/classes/3
+Authorization: Bearer {{admintoken}}
+
+### Remove class that doesnt exist - 404
+DELETE http://localhost:8080/classes/999
+Authorization: Bearer {{admintoken}}
+
+### ===== BOOKINGS =====
+
+### Get bookings for class - 200
+GET http://localhost:8080/classes/1/bookings
+Content-Type: application/json
+
+### Book class - 201
+POST http://localhost:8080/classes/4/bookings
+Content-Type: application/json
+Authorization: Bearer {{usertoken}}
+
+{
+  "participantName": "Test Person",
+  "email": "test@example.com"
+}
+
+### Book again on full class - 409
+POST http://localhost:8080/classes/4/bookings
+Content-Type: application/json
+Authorization: Bearer {{usertoken}}
+
+{
+  "participantName": "Another Person",
+  "email": "another@example.com"
+}
+
+### Book a class that doesnt exist - 404
+POST http://localhost:8080/classes/999/bookings
+Content-Type: application/json
+Authorization: Bearer {{usertoken}}
+
+{
+  "participantName": "Test Person",
+  "email": "test@example.com"
+}
+
+### remove booking - 204
+DELETE http://localhost:8080/bookings/1
+Authorization: Bearer {{admintoken}}
+
+### Remove booking that doesnt exist - 404
+DELETE http://localhost:8080/bookings/999
+Authorization: Bearer {{admintoken}}
