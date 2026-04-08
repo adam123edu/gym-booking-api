@@ -12,6 +12,7 @@ import se.edugrade.java25.enterprise.gym.dto.BookingRequest;
 import se.edugrade.java25.enterprise.gym.dto.BookingResponse;
 import se.edugrade.java25.enterprise.gym.dto.GymClassRequest;
 import se.edugrade.java25.enterprise.gym.dto.GymClassResponse;
+import se.edugrade.java25.enterprise.gym.service.BookingService;
 import se.edugrade.java25.enterprise.gym.service.GymClassService;
 
 import java.util.List;
@@ -21,9 +22,11 @@ import java.util.List;
 public class GymClassController {
 
     private final GymClassService gymClassService;
+    private final BookingService bookingService;
 
-    public GymClassController(GymClassService gymClassService) {
+    public GymClassController(GymClassService gymClassService, BookingService bookingService) {
         this.gymClassService = gymClassService;
+        this.bookingService = bookingService;
     }
 
     @GetMapping
@@ -76,9 +79,8 @@ public class GymClassController {
     @PostMapping("/{id}/bookings")
     public ResponseEntity<BookingResponse> createBooking(
             @PathVariable Long id,
-            @RequestBody BookingRequest request) {
-
-        BookingResponse booking = gymClassService.createBooking(id, request);
+            @Valid @RequestBody BookingRequest request) {
+        BookingResponse booking = bookingService.createBooking(id, request);
         return ResponseEntity.status(HttpStatus.CREATED).body(booking);
     }
 
