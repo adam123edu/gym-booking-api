@@ -14,3 +14,6 @@ INSERT INTO BOOKING (id, participant_name, email, booked_at, gym_class_id) VALUE
 (4, 'Manny Pacquiao', 'pacquiao@example.com', CURRENT_TIMESTAMP, 2),
 (5, 'Evander Holyfield', 'holyfield@example.com', CURRENT_TIMESTAMP, 3),
 (6, 'George Foreman', 'foreman@example.com', CURRENT_TIMESTAMP, 3);
+
+ALTER TABLE GYM_CLASS ALTER COLUMN ID RESTART WITH 4;
+ALTER TABLE BOOKING ALTER COLUMN ID RESTART WITH 7;
