@@ -16,6 +16,7 @@ import se.edugrade.java25.enterprise.gym.exception.GymClassNotFoundException;
 import se.edugrade.java25.enterprise.gym.security.JwtAuthenticationFilter;
 import se.edugrade.java25.enterprise.gym.security.JwtUtil;
 import se.edugrade.java25.enterprise.gym.security.SecurityConfig;
+import se.edugrade.java25.enterprise.gym.service.BookingService;
 import se.edugrade.java25.enterprise.gym.service.GymClassService;
 
 import java.util.List;
@@ -24,7 +25,6 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.mockConstruction;
 import static org.mockito.Mockito.when;
 import static org.mockito.ArgumentMatchers.any;
 
@@ -46,6 +46,9 @@ class GymControllerTest {
 
     @MockitoBean
     private GymClassService gymClassService;
+
+    @MockitoBean
+    private BookingService bookingService;
 
     @MockitoBean
     private JwtUtil jwtUtil;
@@ -179,7 +182,7 @@ class GymControllerTest {
                 "ali@example.com",
                 1L
         );
-        when(gymClassService.createBooking(eq(1L), any())).thenReturn(sampleBooking);
+        when(bookingService.createBooking(eq(1L), any())).thenReturn(sampleBooking);
 
         mockMvc.perform(post("/classes/1/bookings")
                 .with(user("user").roles("USER"))
