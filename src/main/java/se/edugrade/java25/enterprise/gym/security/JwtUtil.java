@@ -35,7 +35,7 @@ public class JwtUtil {
                 .compact();
     }
 
-    public Claims extractAllClaims(String token) {
+    public Claims validateAndParseClaims(String token) {
         return Jwts.parser()
                 .verifyWith(signingKey)
                 .build()
@@ -44,12 +44,12 @@ public class JwtUtil {
     }
 
     public String extractUsername(String token) {
-        return extractAllClaims(token).getSubject();
+        return validateAndParseClaims(token).getSubject();
     }
 
     @SuppressWarnings("unchecked")
     public List<String> extractRoles(String token) {
-        Claims claims = extractAllClaims(token);
+        Claims claims = validateAndParseClaims(token);
         Object rolesObj = claims.get("roles");
         if (rolesObj instanceof List<?>) {
             return (List<String>) rolesObj;
@@ -59,7 +59,7 @@ public class JwtUtil {
 
     public boolean isTokenExpired(String token) {
         try {
-            Date expiration = extractAllClaims(token).getExpiration();
+            Date expiration = validateAndParseClaims(token).getExpiration();
             return expiration.before(new Date());
         } catch (Exception e) {
             return true;
