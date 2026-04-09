@@ -1,4 +1,4 @@
-### Register new user
+### Register new user - 201
 POST http://localhost:8080/auth/register
 Content-Type: application/json
 
@@ -7,7 +7,7 @@ Content-Type: application/json
   "password": "password"
 }
 
-### Login as admin
+### Login as admin - 200
 # @name adminLogin
 POST http://localhost:8080/auth/login
 Content-Type: application/json
@@ -18,7 +18,7 @@ Content-Type: application/json
 }
 > {% client.global.set("admintoken", response.body.accessToken); %}
 
-### Login as user
+### Login as user - 200
 # @name userLogin
 POST http://localhost:8080/auth/login
 Content-Type: application/json
