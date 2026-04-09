@@ -1,36 +1,63 @@
-# Projekt - Individuell uppgift 4: Gym Class Booking API
+# Gym Class Booking API
 
-## Förutsättningar
+A Rest Api for managing gym classes and bookings with Spring Boot
 
-- Java Development Kit (Amazon Corretto) 21 LTS
-- Maven (för att bygga och köra projektet)
-- Git (för att hantera versionshantering)
-- SpringBoot
+## Includes
+- Java 21
+- Spring Boot 4
+- Spring Web
+- Spring Data JPA
+- Spring Security
+- H2 in memory Database
+- Validation
+- Junit, Mockito
 
-## Kravspecifikation
+## Features
+# Notes API
 
-För att projektet ska bli godkänt ska följande krav i filen [requirements.md](requirements.md)
-vara uppfyllda.
+A REST API for managing notes with Spring Boot.
 
-## Rättning
+## Includes
+- Java 21
+- Spring Boot 4
+- Spring Web
+- Spring Data Jpa
+- Spring Security
+- H2 in memory
+- Validation
+- JUNIT 5, Mock, Mockito
 
-- Ni ska lämna in en inlämningsrapport i en markdown fil som
-  heter [`personal_reflections.md`](docs/personal_reflections.md) i mappen `documentation`.
+## Features
+- Create, read, update and delete gym classes
+- Book participants to classes
+- Capacity limit (409 Conflict)
+- Pagination support
+- Validation and global exception handling
+- JWT authentication with roles
 
-## Betyg
+## Security
+Authentication is done with BearerTokens
 
-Sträcker sig från IG till VG.
+Flow:
+- POST /auth/login → returns JWT token
+- Token is sent in header: `Authorization: Bearer <token>`
 
-## Sista inlämningstid
+Users:
+- admin / password → ROLE_ADMIN
+- user / password → ROLE_USER (register via API)
 
-Lämna in uppgiften senast den `2026-04-07` kl. `08:00:00`.
+Access rules:
+- GET /classes/** → public
+- POST /classes → ADMIN
+- POST /classes/{id}/bookings → USER, ADMIN
+- DELETE /bookings/{id} → ADMIN
 
-- Ni kan göra färdigt er uppgift efter deadline men ni hamnar sist i prioritering med att rättas.
-- Om ni inte lämnar in något alls får ni IG på er inlämning.
-- Inlämningar ska forkas från huvudprojektet.
+## Run Application
 
-## Frågor
-
-Återkom till utbildaren via Teams.
-
-_OBS! Är det frågor som fler än du själv har nytta av att få svar på, använd er av kanaler för frågor och svar._
+```bash
+mvn spring-boot:run
+```
+## Run Tests
+```bash
+mvn test
+```
