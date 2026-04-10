@@ -79,20 +79,6 @@ Content-Type: application/json
   "maxParticipants": 10
 }
 
-### Create class with user - 403
-POST http://localhost:8080/classes
-Content-Type: application/json
-Authorization: Bearer {{usertoken}}
-
-{
-  "name": "Cycling",
-  "instructor": "Eva",
-  "dayOfWeek": "Tuesday",
-  "startTime": "09:00",
-  "durationMinutes": 45,
-  "maxParticipants": 10
-}
-
 ### Create class with invalid body - 400
 POST http://localhost:8080/classes
 Content-Type: application/json
