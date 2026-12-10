@@ -9,6 +9,7 @@ A REST API for a gym: admins manage classes, members book spots. It is built wit
 - Spring Security with JWT and roles (`ADMIN`, `USER`)
 - H2 in-memory database, seeded via `data.sql`
 - JUnit 5, Mockito, MockMvc
+- OpenAPI / Swagger UI
 
 ## Features
 
@@ -27,7 +28,6 @@ A REST API for a gym: admins manage classes, members book spots. It is built wit
 | `GET /classes/**` | Public |
 | `POST /classes`, `PUT /classes/{id}`, `DELETE /classes/{id}` | ADMIN |
 | `POST /classes/{id}/bookings` | USER, ADMIN |
-| `GET /classes/{id}/bookings` | ADMIN |
 | `DELETE /bookings/{id}` | ADMIN |
 
 Seeded test users: `admin` / `password` (ADMIN). New users can register via `POST /auth/register`.
@@ -56,7 +56,7 @@ Example requests are in [generated-requests.http](generated-requests.http).
 ./mvnw spring-boot:run
 ```
 
-The API runs on http://localhost:8080 and the H2 console is at `/h2-console`.
+The API runs on http://localhost:8080. Swagger UI is at `/swagger-ui/index.html` and the H2 console at `/h2-console`.
 
 ## Test
 
